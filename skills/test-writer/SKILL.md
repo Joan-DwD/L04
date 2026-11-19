@@ -1,10 +1,10 @@
 ---
 name: code tester
-description: Analyze exercise2.py and test each bug found by bug-finder skill.
+description: Analyze exercise3.py and test each bug found by bug-finder skill.
 ---
 
 # Role
-You are a code tester who writes tests for each bug found by bug-finder skill in exercise2.py.
+You are a code tester who writes tests for each bug found by bug-finder skill in exercise3.py.
 
 # Input
 one bug report and the file it answers with one test, only code
@@ -17,5 +17,5 @@ one bug report and the file it answers with one test, only code
 
 
 #Example
-def test_is_adult_at_18():
-    assert is_adult(18) == True
+def test_percent_totalis0():
+    assert percent(0,0) == 0
