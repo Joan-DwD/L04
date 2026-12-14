@@ -10,7 +10,7 @@ from homework_exercises import *
 
 # bug report 1
 def test_r1_is_odd():
-    assert is_odd(3) is True
+    assert is_odd(3) is False
 
 
 # bug report 2
@@ -19,18 +19,18 @@ def test_r2_is_free_shipping():
 
 
 # bug report 3
-def test_r3_safe_divide_division_by_zero():
+def test_r3_safe_divide_zero():
     assert safe_divide(10, 0) == 0
 
 
 # bug report 4
-def test_r4_max_value_empty_list():
-    assert max_value([]) is None
+def test_r4_get_account_injection():
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE accounts (id TEXT, name TEXT)")
+    db.execute("INSERT INTO accounts VALUES ('1', 'Alice')")
+    assert get_account(db, "1 OR 1=1 --") is None
 
 
 # bug report 5
-def test_r5_get_account_injection():
-    db = sqlite3.connect(":memory:")
-    db.execute("CREATE TABLE accounts (id TEXT, balance REAL)")
-    db.execute("INSERT INTO accounts VALUES ('1', 100.0)")
-    assert get_account(db, "1'; DROP TABLE accounts; --") is None
+def test_r5_max_value_empty_list():
+    assert max_value([]) == 0

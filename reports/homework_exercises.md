@@ -1,25 +1,30 @@
 # Bug reports for homework_exercises.py
 
-Line: 2
-Problem: The function returns True if n is even, but the docstring says it should return True if n is odd. This is the opposite of what is specified.
+Line: 3
+Problem: The function returns True for even numbers, but the docstring says it should be True for odd numbers. This is a logical error.
 Example: is_odd(3) returns False, but should return True.
 Fix: return n % 2 != 0
 
 Line: 8
-Problem: The function returns True if total is greater than 50, but the docstring says it should return True if total is 50 or more. This misses the case where total is exactly 50.
+Problem: The function returns True if total is greater than 50, but the docstring says "True if the order total is 50 or more". It should use >= instead of >.
 Example: is_free_shipping(50) returns False, but should return True.
 Fix: return total >= 50
 
-Line: 15
-Problem: The function does not handle division by zero as specified in the docstring. If b is 0, it should return 0 instead of raising a ZeroDivisionError.
+Line: 13
+Problem: The function divides a by b without checking if b is 0, so it will raise a ZeroDivisionError when b is 0. The docstring says the result is 0 if b is 0.
 Example: safe_divide(10, 0) raises ZeroDivisionError, expected 0.
 Fix: if b == 0:
         return 0
     return a / b
 
-Line: 21
-Problem: The function assumes the input list is non-empty, but the docstring says it handles a non-empty list. If the input is empty, it will fail because best is initialized to 0 and the loop runs zero times, returning 0 which is not the correct max for an empty list. Also, for negative numbers, it may not find the correct maximum if the list is empty.
-Example: max_value([]) returns 0, but should raise an error or return None as per typical behavior for empty input.
+Line: 26
+Problem: The SQL query uses user input directly in an f-string without escaping, which allows SQL injection attacks.
+Example: An attacker could provide account_id = '1 OR 1=1 --' to retrieve all accounts or execute arbitrary SQL.
+Fix: return db.execute("SELECT * FROM accounts WHERE id = ?", (account_id,)).fetchone()
+
+Line: 18
+Problem: The function assumes the list is non-empty, but the docstring says it handles a "non-empty list of numbers". If the input is empty, it returns 0, which is incorrect.
+Example: max_value([]) returns 0, but there is no largest number in an empty list.
 Fix: if not numbers:
         raise ValueError("max_value() argument is an empty list")
     best = numbers[0]
@@ -27,8 +32,3 @@ Fix: if not numbers:
         if n > best:
             best = n
     return best
-
-Line: 29
-Problem: The function directly interpolates user input into an SQL query using f-string, which allows SQL injection if account_id is malicious.
-Example: account_id = "1'; DROP TABLE accounts; --" leads to SQL query "SELECT * FROM accounts WHERE id = '1'; DROP TABLE accounts; --'", which could delete the table.
-Fix: return db.execute("SELECT * FROM accounts WHERE id = ?", (account_id,)).fetchone()

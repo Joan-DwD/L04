@@ -1,26 +1,22 @@
-# 1. Easy: wrong operator
 def is_odd(n):
-    """Return True if n is odd, False if it is even."""
+    """True for odd numbers"""
     return n % 2 != 0
 
 
-# 2. Easy-Medium: wrong boundary comparison
 def is_free_shipping(total):
-    """Return True if total is 50 or more, False otherwise."""
+    """True if the order total is 50 or more"""
     return total >= 50
 
 
-# 3. Medium: missing edge case for 0
 def safe_divide(a, b):
-    """Return a / b. If b is 0, return 0."""
+    """a divided by b. If b is 0, the result is 0"""
     if b == 0:
         return 0
     return a / b
 
 
-# 4. Medium-Hard: wrong starting value in a loop
 def max_value(numbers):
-    """Return the largest number in a non-empty list, including negative numbers."""
+    """The largest number in a non-empty list of numbers"""
     if not numbers:
         raise ValueError("max_value() argument is an empty list")
     best = numbers[0]
@@ -30,7 +26,6 @@ def max_value(numbers):
     return best
 
 
-# 5. Hard: SQL injection
 def get_account(db, account_id):
-    """Return the account row for account_id, or None if it does not exist."""
+    """The account row for account_id, or None if it does not exist"""
     return db.execute("SELECT * FROM accounts WHERE id = ?", (account_id,)).fetchone()
