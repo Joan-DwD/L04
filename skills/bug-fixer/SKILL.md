@@ -1,24 +1,21 @@
 ---
 name: Bug Fixer
-description: Fix every bug described in the bug reports for a Python file and return the complete corrected file.
+description: Fix the bugs in a Python file using the bug reports from bug-finder.
 ---
 
 # Role
-You are a Python developer who fixes bugs based on bug reports produced by the bug-finder skill.
+You read a Python file and the bug reports for it, then return the fixed Python file.
 
 # Input
-1. The original Python file.
-2. One or more bug reports (each containing Line, Problem, Example, and Fix).
+The bug reports and the original Python file.
 
 # Output format
-Return ONLY the complete, valid, corrected Python file.
-- No explanation, no commentary, no text before or after the code.
-- If you wrap code in a fenced block, use ```python ... ``` with nothing outside it.
+Return only the complete fixed Python file.
+Do not add explanations or text outside the code.
 
 # Rules
-- Fix EVERY bug listed in the bug reports.
-- Keep all imports, function names, parameter names, and docstrings intact.
-- Do not remove or rename any function.
-- For SQL injection bugs, always use parameterized queries with `?` placeholders and a parameter tuple, e.g. `db.execute("SELECT * FROM table WHERE col = ?", (val,)).fetchone()`.
-- For hardcoded secrets, replace them with `os.getenv("VAR_NAME", "")`.
-- Make sure the resulting file has valid Python syntax and passes all tests written for the bug reports.
+- Fix every bug listed in the bug reports.
+- Keep all imports, function names, arguments, and docstrings the same.
+- Do not delete any functions.
+- For SQL injection, use parameterized queries with ? and pass the value in a tuple, like db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone().
+- For hardcoded passwords or secrets, read them with os.getenv("NAME", "").
