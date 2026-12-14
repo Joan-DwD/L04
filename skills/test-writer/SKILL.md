@@ -15,21 +15,25 @@ No comments, no lines starting with #, and no text before or after the function.
 
 # Rules
 - Write one test function with one assert.
-- Always assert the expected result from the docstring, never the buggy result.
+- Always assert the expected result from the docstring, never the buggy return value. For example, if the bug report says "f(x) returns False, expected True", write assert f(x) is True.
 - Use the concrete input from the bug report's Example when possible.
 - If the bug is a hardcoded secret in the code, read the file with open("filename.py").read() and assert the secret is not in it.
-- If the bug is SQL injection, use sqlite3.connect(":memory:"), create the exact table and column from the SQL query, insert one row, call the function with "x' OR '1'='1", and assert the result is None. Do not use DROP TABLE.
+- If the bug is SQL injection, use sqlite3.connect(":memory:"), create the exact table and column from the SQL query, insert one row, and ALWAYS call the function with literally "x' OR '1'='1" (with the single quotes) and assert the result is None. Ignore any other SQL input example in the bug report. Do not use DROP TABLE.
 - Do not use a fake database object.
 
 # Example 1
+def test_is_even():
+    assert is_even(4) is True
+
+# Example 2
 def test_percent_zero():
     assert percent(5, 0) == 0
 
-# Example 2
+# Example 3
 def test_secret_not_in_code():
     assert "abc123" not in open("exercise4.py").read()
 
-# Example 3
+# Example 4
 def test_get_order_injection():
     db = sqlite3.connect(":memory:")
     db.execute("CREATE TABLE orders (id TEXT)")

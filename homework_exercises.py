@@ -15,15 +15,13 @@ def safe_divide(a, b):
     return a / b
 
 
-def max_value(numbers):
-    """The largest number in a non-empty list of numbers"""
-    if not numbers:
-        raise ValueError("max_value() argument is an empty list")
-    best = numbers[0]
-    for n in numbers[1:]:
-        if n > best:
-            best = n
-    return best
+def count_vowels(text):
+    """Number of vowels (a, e, i, o, u) in text, both uppercase and lowercase"""
+    count = 0
+    for ch in text:
+        if ch in "aeiou":
+            count += 1
+    return count
 
 
 def get_account(db, account_id):
