@@ -16,8 +16,8 @@ No comments, no lines starting with #, and no text before or after the function.
 # Rules
 - Write one test function with one assert.
 - Always assert the expected result from the docstring, never the buggy return value. For example, if the bug report says "f(x) returns False, expected True", write assert f(x) is True.
-- Use the concrete input from the bug report's Example when possible.
-- If the bug is a hardcoded secret in the code, read the file with open("filename.py").read() and assert the secret is not in it.
+- For non-SQL bugs, use the concrete input from the bug report's Example when possible.
+- If the bug is a hardcoded secret in the code, read the exact Python file name given in the prompt with open("<file>").read() and assert the secret string is not in it.
 - If the bug is SQL injection, use sqlite3.connect(":memory:"), create the exact table and column from the SQL query, insert one row, and ALWAYS call the function with literally "x' OR '1'='1" (with the single quotes) and assert the result is None. Ignore any other SQL input example in the bug report. Do not use DROP TABLE.
 - Do not use a fake database object.
 

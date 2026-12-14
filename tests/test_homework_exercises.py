@@ -19,12 +19,17 @@ def test_r2_is_free_shipping():
 
 
 # bug report 3
-def test_r3_safe_divide_zero():
+def test_r3_safe_divide():
     assert safe_divide(10, 0) == 0
 
 
 # bug report 4
-def test_r4_get_account_injection():
+def test_r4_secret_not_in_code():
+    assert "secret999" not in open("homework_exercises.py").read()
+
+
+# bug report 5
+def test_r5_get_account_injection():
     db = sqlite3.connect(":memory:")
     db.execute("CREATE TABLE accounts (id TEXT)")
     db.execute("INSERT INTO accounts VALUES ('1')")

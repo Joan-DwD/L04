@@ -17,13 +17,13 @@ Example: <a concrete input that shows the bug and what the expected result is>
 Fix: <the corrected line or block of code>
 
 # Rules
-- Check every line and every function. Do not stop after finding one bug.
+- Check every def in the file from top to bottom against its docstring and do not skip any function. Do not stop after finding one bug.
 - Write only 1 report for each bug, and do not repeat reports.
 - Only report real bugs on actual lines in the file.
 - Check for wrong math or logic, wrong boundary comparisons (like > instead of >=), and edge cases (empty list, empty string, dividing by 0).
 - Also check for security problems even if the code matches its docstring:
   1. A secret (password, key, token) written directly in the code.
-  2. User input put straight into an SQL query using an f-string or +.
+  2. User input put straight into an SQL query using an f-string or +. For SQL injection examples, use "x' OR '1'='1".
 - Answer with only the reports. No extra explanation or summary.
 
 # Example

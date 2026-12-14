@@ -1,10 +1,13 @@
+import os
+
+
 def is_odd(n):
     """True for odd numbers"""
     return n % 2 != 0
 
 
 def is_free_shipping(total):
-    """True if the order total is 50 or more"""
+    """True if total is at least 50 (50 or more)"""
     return total >= 50
 
 
@@ -15,13 +18,9 @@ def safe_divide(a, b):
     return a / b
 
 
-def count_vowels(text):
-    """Number of vowels (a, e, i, o, u) in text, both uppercase and lowercase"""
-    count = 0
-    for ch in text:
-        if ch in "aeiou":
-            count += 1
-    return count
+def check_api_key(key):
+    """True if key matches the API key"""
+    return key == os.getenv("API_KEY", "")
 
 
 def get_account(db, account_id):
